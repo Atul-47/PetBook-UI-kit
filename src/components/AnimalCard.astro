@@ -1,0 +1,8 @@
+---
+import AnimalArt from './AnimalArt.astro';
+const { animal, title, subtitle, href } = Astro.props;
+---
+<a class="animal-card" href={href} data-character-card={animal}>
+  <div class="animal-card-art"><AnimalArt animal={animal} /></div>
+  <div class="animal-card-copy"><h2>{title}</h2><p>{subtitle}</p><span class="round-arrow" aria-hidden="true">↗</span></div>
+</a>

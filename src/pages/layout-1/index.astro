@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import AnimalCard from '../../components/AnimalCard.astro';
+---
+<SiteLayout title="Meet the Animals — PawGuide Layout 1">
+  <section class="animal-directory">
+    <div class="directory-back"><a href={import.meta.env.BASE_URL}>← Back to home</a><span class="layout-pill">LAYOUT 01 · INTERACTIVE CHARACTERS</span></div>
+    <div class="directory-heading"><span class="eyebrow">A LITTLE CARE GOES A LONG WAY</span><h1>Meet our animal<br /><em>friends!</em></h1><p>Choose an animal to explore simple care and husbandry guidance.<br />They might even react when you say hello.</p></div>
+    <div class="animal-card-grid">
+      <AnimalCard animal="dog" title="Dog" subtitle="Loyal & friendly" href={`${import.meta.env.BASE_URL}layout-1/dog/`} />
+      <AnimalCard animal="cat" title="Cat" subtitle="Independent & curious" href={`${import.meta.env.BASE_URL}layout-1/cat/`} />
+      <AnimalCard animal="goat" title="Goat" subtitle="Gentle & playful" href={`${import.meta.env.BASE_URL}layout-1/goat/`} />
+    </div>
+    <div class="interaction-hint"><span class="paw">✣</span><p><strong>Try saying hello!</strong><br />Move your pointer around or tap an animal to see a little reaction.</p><span class="hint-spark">✦</span></div>
+  </section>
+  <script>
+    import { initAnimalInteractions } from '../../scripts/animal-interactions.js';
+    initAnimalInteractions();
+  </script>
+</SiteLayout>

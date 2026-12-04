@@ -1,0 +1,12 @@
+---
+import DogArt from './animals/DogArt.astro';
+import CatArt from './animals/CatArt.astro';
+import GoatArt from './animals/GoatArt.astro';
+const { animal = 'dog', class: className = '' } = Astro.props;
+const labels = { dog: 'Friendly golden dog illustration', cat: 'Curious grey cat illustration', goat: 'Playful young goat illustration' };
+---
+<div class={`animal-art animal-art--${animal} ${className}`} data-animal-art={animal} role="img" aria-label={labels[animal] || 'Animal illustration'}>
+  {animal === 'dog' && <DogArt />}
+  {animal === 'cat' && <CatArt />}
+  {animal === 'goat' && <GoatArt />}
+</div>

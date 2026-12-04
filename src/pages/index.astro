@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AnimalArt from '../components/AnimalArt.astro';
+---
+<SiteLayout title="PawGuide — Happy Animals, Healthier Lives">
+  <section class="home-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">CARE · LEARN · LIVE</span>
+      <h1>Happy animals,<br /><em>healthier lives.</em></h1><p>Simple, reliable and easy-to-follow care guidance for the animals we love.</p>
+      <a class="button button-primary" href="#layouts">Explore layouts <span>→</span></a>
+      <div class="hero-note">
+        <span class="note-dot"></span> Thoughtful guidance for everyday animal care</div>
+    </div>
+    <div class="hero-animals" aria-label="Dog, cat and goat illustrations">
+      <div class="hero-plant plant-one">✿</div>
+      <div class="hero-animal hero-dog"><AnimalArt animal="dog" /></div>
+      <div class="hero-animal hero-cat"><AnimalArt animal="cat" /></div>
+      <div class="hero-animal hero-goat"><AnimalArt animal="goat" /></div>
+      <span class="hero-spark spark-one">✦</span><span class="hero-spark spark-two">✿</span>
+    </div>
+  </section>
+  <section class="layout-showcase section-wrap" id="layouts">
+    <div class="section-heading">
+      <span class="eyebrow">ONE TOPIC, THREE EXPERIENCES</span><h2>Choose your experience</h2><p>Explore animal-care guidance through different visual styles.</p>
+    </div>
+    <div class="layout-grid">
+      <article class="layout-card layout-card-active">
+        <div class="layout-card-art layout-art-one">
+          <div class="mini-animal"><AnimalArt animal="dog" /></div>
+          <div class="mini-animal"><AnimalArt animal="cat" /></div>
+          <div class="mini-animal"><AnimalArt animal="goat" /></div>
+          <span class="layout-tag">LAYOUT 01</span></div>
+          <div class="layout-card-body"><h3>Interactive characters</h3><p>Meet illustrated animals and explore their care guides.</p>
+            <a href={`${import.meta.env.BASE_URL}layout-1/`} class="text-link">Explore layout <span>→</span></a>
+        </div>
+      </article>
+      <article class="layout-card">
+        <div class="layout-card-art layout-art-two">
+          <span class="farm-sun">☼</span>
+          <span class="farm-hill hill-a"></span>
+          <span class="farm-hill hill-b"></span>
+          <span class="farm-house">⌂</span><span class="farm-animals">🐄 🐐 🐓</span>
+          <span class="layout-tag">LAYOUT 02</span>
+        </div>
+        <div class="layout-card-body"><h3>Farm environment</h3><p>Explore animal care in an illustrated farm setting.</p>
+          <span class="coming-soon">Coming soon</span>
+        </div>
+      </article>
+      <article class="layout-card"><div class="layout-card-art layout-art-three"><span class="book-illustration">▤</span><span class="book-leaf">❧</span><span class="layout-tag">LAYOUT 03</span></div><div class="layout-card-body"><h3>Animal encyclopedia</h3><p>A clean, structured and content-focused experience.</p><span class="coming-soon">Coming soon</span></div></article>
+    </div>
+  </section>
+  <section class="values-strip" id="about"><div><span>♡</span><strong>Easy to understand</strong><small>Clear, practical information</small></div><div><span>✧</span><strong>Thoughtful design</strong><small>Made for curious animal lovers</small></div><div><span>♧</span><strong>Educational</strong><small>Learn at your own pace</small></div><div><span>⌂</span><strong>Kerala-aware</strong><small>Local care context in mind</small></div></section>
+</SiteLayout>

@@ -1,0 +1,50 @@
+---
+const { title = 'PawGuide — Care, Learn & Live', description = 'Simple animal care and husbandry guidance for the animals we love.' } = Astro.props;
+import '../styles/global.css';
+const path = Astro.url.pathname;
+const homeHref = import.meta.env.BASE_URL;
+const layoutHref = `${import.meta.env.BASE_URL}layout-1/`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6f7ee" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={homeHref} aria-label="PawGuide home">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span><strong>PawGuide</strong><small>Care · Learn · Live</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class:list={[{ active: path === homeHref }]} href={homeHref}>Home</a>
+        <a class:list={[{ active: path.includes('layout-1') }]} href={layoutHref}>Animals</a>
+        <a href={`${homeHref}#about`}>About</a>
+      </nav>
+      <div class="header-tools"><span class="sun-icon" aria-hidden="true">☼</span><button class="language-toggle" type="button" aria-label="Language selector">EN⌄</button></div>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <a class="brand footer-brand" href={homeHref}><span class="brand-mark">✿</span><span><strong>PawGuide</strong><small>Care · Learn · Live</small></span></a>
+      <p>Simple, thoughtful guidance for better animal care.</p>
+      <small>Demo project · Educational content only · © 2026 PawGuide</small>
+    </footer>
+    <script>
+      const menuButton = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('.main-nav');
+      menuButton?.addEventListener('click', () => {
+        const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!expanded));
+        nav?.classList.toggle('nav-open', !expanded);
+      });
+    </script>
+  </body>
+</html>
